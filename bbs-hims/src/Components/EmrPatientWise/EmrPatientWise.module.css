@@ -1,0 +1,1156 @@
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- Header box ---------- */
+.header {
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ecg {
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(245, 241, 234, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.counterLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--stone);
+}
+
+.counterValue {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ---------- Layout: left menu + main ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.layoutCollapsed {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- Left menu ---------- */
+.nav {
+  position: sticky;
+  top: 16px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 18px;
+  border-bottom: 3px solid var(--coral);
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.45);
+}
+
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 14px;
+  border-bottom: 1px solid rgba(245, 241, 234, 0.12);
+}
+
+.navLogo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.navLogoIcon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navBrandText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navBrandName {
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.navBrandSub {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--coral-soft);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navBtn,
+.collapseBtn {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--stone);
+  font: 600 14px var(--sans);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.navBtn:hover,
+.collapseBtn:hover {
+  background: rgba(245, 241, 234, 0.08);
+  color: var(--cream);
+}
+
+.navOn,
+.navOn:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.navIcon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapseBtn {
+  margin-top: 4px;
+  border-top: 1px solid rgba(245, 241, 234, 0.12);
+  border-radius: 0 0 10px 10px;
+  padding-top: 4px;
+  height: 46px;
+}
+
+.navCollapsed .navBrand {
+  justify-content: center;
+  padding: 0 0 14px;
+}
+
+.navCollapsed .navBtn,
+.navCollapsed .collapseBtn {
+  justify-content: center;
+  padding: 0;
+}
+
+/* ---------- Patient overview ---------- */
+.overview {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--coral);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+.overviewTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.who {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.avatar:hover {
+  background: var(--coral);
+}
+
+.avatarIcon {
+  width: 30px;
+  height: 30px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.onlineDot {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--green-dot);
+}
+
+.whoText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.overviewEyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--coral);
+}
+
+.patientName {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.patientMeta {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.overviewFields {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 260px 200px;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font: 400 15px var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--coral);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.inputMono {
+  font: 500 14px var(--mono);
+}
+
+.inputClick {
+  cursor: pointer;
+}
+
+.lookup {
+  display: flex;
+  gap: 8px;
+}
+
+.lookupBtn {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.lookupBtn:hover {
+  background: var(--coral);
+}
+
+.statusBox {
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--muted);
+  font: 600 14px var(--sans);
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--stone);
+}
+
+.statusBoxOn {
+  border-style: solid;
+  border-color: var(--green-dot);
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.statusBoxOn .statusDot {
+  background: var(--green-dot);
+}
+
+/* Blood group / Phone / Ward / Consultant */
+.infoCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.infoCard {
+  min-width: 0;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.infoCardIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--coral-tint);
+  color: var(--coral);
+}
+
+.infoCardText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.infoCardLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.infoCardValue {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Clinical alerts */
+.alertsRow {
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.alertsLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--coral);
+}
+
+.noAlerts {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.alertPill {
+  height: 28px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--coral-soft);
+  border-left: 3px solid var(--coral);
+  border-radius: 999px;
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+  font: 600 12.5px var(--sans);
+}
+
+/* ---------- Tab blocks ---------- */
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.span3 {
+  grid-column: span 3;
+}
+
+.span6 {
+  grid-column: span 6;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+.cardBar {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid var(--coral);
+}
+
+.cardIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke: var(--coral-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cardTitle {
+  margin: 0;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.barRight {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recordsHint {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--stone);
+  white-space: nowrap;
+}
+
+.refreshBtn {
+  height: 32px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(245, 241, 234, 0.25);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cream);
+  font: 600 12.5px var(--sans);
+  cursor: pointer;
+}
+
+.refreshBtn:hover {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.cardBody {
+  padding: 18px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btnIcon {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iconSvg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Label / value list */
+.infoGrid {
+  display: flex;
+  flex-direction: column;
+}
+
+.infoRow {
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) minmax(0, 1fr);
+  gap: 12px;
+  border-bottom: 1px solid var(--row-line);
+}
+
+.infoRow:last-child {
+  border-bottom: 0;
+}
+
+.infoLabel {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--label);
+}
+
+.infoValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* Small vital tiles (Dashboard) */
+.vitalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vitalTile,
+.vitalCard {
+  min-width: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--coral);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.vitalLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.vitalValue {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.vitalUnit {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Big vital cards (Emergency) */
+.vitalCards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vitalCard {
+  padding: 14px 16px;
+}
+
+.vitalBig {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.vitalSub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.vitalTrend {
+  padding-top: 6px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Pills (diagnoses / allergies) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  align-self: flex-start;
+  height: 30px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--navy);
+  font: 600 13px var(--sans);
+}
+
+.tagWarn {
+  border-color: var(--coral-soft);
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+}
+
+.tagGood {
+  border-color: var(--green-dot);
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+/* Notes list */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listItem {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--navy);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.listTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.listTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.listMeta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.listText {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.emptyText {
+  margin: 0;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Billing totals */
+.moneyCard {
+  min-width: 0;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--navy);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+.moneyIcon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.moneyIconWarn {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.moneyText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.moneyLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.moneyValue {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+/* ---------- Table ---------- */
+.tableWrap {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.th {
+  padding: 11px 12px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.td {
+  padding: 12px;
+  border-bottom: 1px solid var(--row-line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.row:hover .td {
+  background: var(--field);
+}
+
+.rowOn .td {
+  background: var(--coral-tint);
+}
+
+.rowOn .td:first-child {
+  box-shadow: inset 4px 0 0 var(--coral);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.empty {
+  padding: 24px 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.statusPill {
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font: 600 11.5px var(--mono);
+}
+
+.pillGood {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.pillWarn {
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+}
+
+/* Tick / print buttons in the tables */
+.selectBtn,
+.viewBtn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.viewBtn {
+  border: 1.5px solid var(--navy);
+  background: var(--field);
+  color: var(--navy);
+}
+
+/* ---------- Search M.R.No popup ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 34, 0.55);
+}
+
+.modal {
+  width: 100%;
+  max-width: 1100px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.modalHead {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 3px solid var(--coral);
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.modalClose {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(245, 241, 234, 0.12);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  background: var(--coral);
+}
+
+.modalBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.modalTable {
+  max-height: 380px;
+}
+
+.modalFoot {
+  margin: 0;
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--field);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ---------- Smaller screens ----------
+   These follow the width of the page area (not the browser window),
+   so the layout also adjusts when the sidebar is open. */
+@container (max-width: 1250px) {
+  .span2 {
+    grid-column: span 3;
+  }
+
+  .vitalCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .overviewTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .overviewFields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 1000px) {
+  .layout,
+  .layoutCollapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav {
+    position: static;
+  }
+
+  .navList {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .navBtn {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .span2,
+  .span3 {
+    grid-column: span 6;
+  }
+
+  .infoCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 600px) {
+  .overviewFields,
+  .infoCards,
+  .grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vitalGrid,
+  .vitalCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .infoRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

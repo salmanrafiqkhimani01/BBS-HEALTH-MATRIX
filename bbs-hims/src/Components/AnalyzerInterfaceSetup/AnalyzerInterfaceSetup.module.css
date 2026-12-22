@@ -1,0 +1,455 @@
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Icons ---------- */
+.icon,
+.iconSm,
+.iconXs,
+.toastIcon {
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.iconSm {
+  width: 15px;
+  height: 15px;
+}
+
+.iconXs {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Header box (same as the other pages) ---------- */
+.header {
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ecg {
+  /* Fixed size: when the long title and the counters do not fit in one row,
+     the counters move down to a second row instead of squeezing the line */
+  flex: none;
+  width: 200px;
+  height: 48px;
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(245, 241, 234, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.counterLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--stone);
+}
+
+.counterValue {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ---------- Subtitle + toolbar ---------- */
+.toolbarRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.subtitle {
+  margin: 0;
+  font: 500 14px var(--sans);
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  height: 42px;
+  padding: 0 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  font: 700 13.5px var(--sans);
+  cursor: pointer;
+}
+
+.btnPrimary {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.btnPrimary:hover {
+  background: var(--coral-dark);
+}
+
+.btnGhost {
+  border-color: var(--line-strong);
+  background: #FFFFFF;
+  color: var(--navy);
+}
+
+.btnGhost:hover {
+  border-color: var(--navy);
+}
+
+.smallBtn {
+  height: 30px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--navy);
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+
+.smallBtn:hover {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font: 700 12.5px var(--sans);
+  color: var(--navy);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+/* Analyzer code in bold */
+.bold {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* ---------- Analyzer info + connection side by side ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px -20px rgba(22, 32, 46, 0.25);
+}
+
+.cardHead {
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--field);
+}
+
+.cardIcon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.cardTitle {
+  margin: 0;
+  font: 800 13px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.countTag {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+  font: 700 11px var(--mono);
+  white-space: nowrap;
+}
+
+.cardBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The info card body is the 2-column grid itself */
+.cardBody.grid2 {
+  display: grid;
+}
+
+/* Connection info note */
+.note {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 12px;
+  background: var(--field);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.note strong {
+  color: var(--navy);
+}
+
+/* ---------- Registered analyzers ---------- */
+.tableWrap {
+  overflow: auto;
+  background: #FFFFFF;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 12px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--row-line);
+  vertical-align: middle;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.tr:hover .td {
+  background: var(--field);
+}
+
+.editing .td {
+  background: var(--coral-tint);
+}
+
+.strong {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.emptyCell {
+  padding: 40px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 700 10.5px var(--mono);
+}
+
+.pillOn {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.pillOff {
+  background: #FDE6E3;
+  color: #B42318;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 300;
+  max-width: 380px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-left: 5px solid var(--green-dot);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--navy);
+  font: 600 14.5px var(--sans);
+  box-shadow: 0 18px 36px -12px rgba(15, 23, 34, 0.45);
+}
+
+.toastIcon {
+  width: 28px;
+  height: 28px;
+  color: var(--green-dot);
+}
+
+.toast_error {
+  border-left-color: #DC2626;
+}
+
+.toast_error .toastIcon {
+  color: #DC2626;
+}
+
+.toast_warn {
+  border-left-color: #F59E0B;
+}
+
+.toast_warn .toastIcon {
+  color: #F59E0B;
+}
+
+.toast_info {
+  border-left-color: #0EA5E9;
+}
+
+.toast_info .toastIcon {
+  color: #0EA5E9;
+}
+
+/* ---------- Smaller screens ----------
+   The page follows the width of the page area (sidebar open or closed). */
+@container (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 800px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .toolbar .btn {
+    flex: 1;
+  }
+}
+
+@container (max-width: 560px) {
+  .grid2,
+  .cardBody.grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

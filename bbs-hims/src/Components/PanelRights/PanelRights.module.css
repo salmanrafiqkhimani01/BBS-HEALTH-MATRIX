@@ -1,0 +1,510 @@
+/* ---------- Page ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: var(--sans);
+  color: var(--text);
+}
+
+/* ---------- Icons ---------- */
+.icon,
+.cardIcon,
+.chevron {
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon { width: 18px; height: 18px; }
+
+/* ---------- Page header (dark bar: title, heartbeat line, counters) ---------- */
+.header {
+  padding: 26px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  border-radius: 22px;
+  background: #111827;
+  color: var(--cream);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.ecg {
+  width: 200px;
+  height: 48px;
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.counter {
+  min-width: 76px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 14px;
+  background: rgba(245, 241, 234, 0.08);
+}
+
+.counterLabel {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.06em;
+  color: #D8D0C4;
+}
+
+.counterValue {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* ---------- Card ---------- */
+/* No overflow: hidden here, so the open dropdown lists are never cut off */
+.card {
+  border: 1px solid #E5DED2;
+  border-radius: 22px;
+  background: #FFFDF8;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+}
+
+.cardHead {
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 3px solid var(--coral);
+  border-radius: 22px 22px 0 0;
+  background: #111827;
+}
+
+.cardTitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.cardIcon {
+  width: 22px;
+  height: 22px;
+  color: var(--coral-soft);
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FDE7DC;
+  color: var(--coral);
+  font: 700 12px var(--mono);
+}
+
+.cardBody {
+  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Filters: Module, User, Ward ---------- */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #1B2433;
+}
+
+/* Box for a dropdown (Select2 covers the whole box) and for the search */
+.selectBox,
+.searchBox {
+  position: relative;
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #CFC6B8;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #6B6358;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.selectBox:focus-within,
+.searchBox:focus-within {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+  color: var(--coral);
+}
+
+/* User box before a module is chosen */
+.boxDisabled {
+  background: var(--field);
+  border-style: dashed;
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+  appearance: none;
+}
+
+.chevron {
+  width: 18px;
+  height: 18px;
+  /* Stays on the right side of the box */
+  margin-left: auto;
+  color: #6B6358;
+  pointer-events: none;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+}
+
+.searchInput::placeholder {
+  color: #7A7164;
+}
+
+/* ---------- Select2 (Module and User dropdowns) ---------- */
+/* Select2 covers the whole box (border to border), so the open list is as wide as the box.
+   (.select2 = the box itself, not the open list, which Select2 also places inside the box) */
+.selectBox :global(.select2.select2-container) {
+  position: absolute;
+  inset: -1.5px;
+  width: auto !important;
+}
+
+.selectBox :global(.select2-container--default .select2-selection--single) {
+  height: 100%;
+  padding: 0 42px 0 14px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 12px;
+  outline: none;
+  background: transparent;
+}
+
+.selectBox :global(.select2-container--default .select2-selection--single .select2-selection__rendered) {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+  line-height: 46px;
+}
+
+.selectBox :global(.select2-container--default .select2-selection--single .select2-selection__placeholder) {
+  color: #7A7164;
+}
+
+/* Clear (x) button */
+.selectBox :global(.select2-container--default .select2-selection--single .select2-selection__clear) {
+  position: absolute;
+  top: 50%;
+  right: 38px;
+  height: auto;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--coral);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* Our own chevron icon is used, so the Select2 arrow is hidden */
+.selectBox :global(.select2-selection__arrow) {
+  display: none;
+}
+
+.selectBox :global(.select2-container--disabled .select2-selection--single) {
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.selectBox :global(.select2-container--disabled .select2-selection__clear) {
+  display: none;
+}
+
+/* Coral border while the list is open */
+.selectBox:has(:global(.select2-container--open)) {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+  color: var(--coral);
+}
+
+/* The open list (placed inside the box, so these styles stay on this page) */
+.selectBox :global(.select2-dropdown) {
+  z-index: 50;
+  overflow: hidden;
+  border: 1.5px solid var(--coral);
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 14px 30px rgba(17, 24, 39, 0.14);
+  font: 500 14.5px var(--sans);
+}
+
+.selectBox :global(.select2-dropdown--below) {
+  margin-top: 6px;
+}
+
+.selectBox :global(.select2-dropdown--above) {
+  margin-top: -6px;
+}
+
+.selectBox :global(.select2-search--dropdown) {
+  padding: 10px;
+}
+
+.selectBox :global(.select2-search--dropdown .select2-search__field) {
+  padding: 9px 12px;
+  border: 1.5px solid #CFC6B8;
+  border-radius: 8px;
+  outline: none;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+}
+
+.selectBox :global(.select2-search--dropdown .select2-search__field:focus) {
+  border-color: var(--coral);
+}
+
+.selectBox :global(.select2-results__option) {
+  padding: 10px 14px;
+  color: var(--text);
+}
+
+/* Selected option */
+.selectBox :global(.select2-results__option--selected) {
+  background: #FDE7DC;
+  color: var(--coral);
+  font-weight: 700;
+}
+
+/* Option under the mouse / arrow keys: coral, no blue */
+.selectBox :global(.select2-results__option--highlighted.select2-results__option--selectable) {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.selectBox :global(.select2-results__message) {
+  color: #7A7164;
+}
+
+/* ---------- Table ---------- */
+/* Scrolls sideways on small screens; position: relative keeps the hidden checkboxes inside */
+.tableWrap {
+  position: relative;
+  overflow-x: auto;
+  border-radius: 14px;
+}
+
+.table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 15px 14px;
+  background: #111827;
+  color: #FFFFFF;
+  font: 700 12px var(--mono);
+  letter-spacing: 0.07em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #EFE8DD;
+  background: #FFFFFF;
+  font-size: 15px;
+  vertical-align: middle;
+}
+
+.row {
+  transition: background 0.15s;
+}
+
+.row:hover td {
+  background: #FFF7F1;
+}
+
+.allowCol {
+  width: 190px;
+}
+
+.panelName {
+  font-weight: 700;
+  color: #111827;
+}
+
+.empty {
+  padding: 34px 14px !important;
+  color: #6B6358;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- Allow switch ---------- */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* Real checkbox stays for the keyboard, the switch is what you see */
+.toggleInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.toggleTrack {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #D8D0C4;
+  transition: background 0.2s;
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.25);
+  transition: transform 0.2s;
+}
+
+.toggleInput:checked + .toggleTrack {
+  background: #16A34A;
+}
+
+.toggleInput:checked + .toggleTrack .toggleThumb {
+  transform: translateX(18px);
+}
+
+.toggleInput:focus-visible + .toggleTrack {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.toggleText {
+  font: 600 12px var(--mono);
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.toggleTextOn {
+  color: #16A34A;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ecg {
+    display: none;
+  }
+
+  .counters {
+    justify-content: flex-start;
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .header,
+  .cardHead,
+  .cardBody {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}

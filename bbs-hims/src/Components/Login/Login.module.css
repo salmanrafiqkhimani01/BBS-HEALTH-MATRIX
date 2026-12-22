@@ -1,0 +1,1034 @@
+/* ---------- Full screen: dark brand panel left, form right ---------- */
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  background: var(--cream);
+  font-family: var(--sans);
+  color: var(--text);
+}
+
+/* ---------- Icons ---------- */
+.icon,
+.chevron,
+.popupSvg,
+.noteIcon {
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon { width: 18px; height: 18px; }
+
+/* ---------- Dark brand panel ---------- */
+.brandPanel {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  background: #111827;
+  color: var(--cream);
+}
+
+/* Big soft ring in the corner */
+.ring {
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  width: 420px;
+  height: 420px;
+  border: 60px solid rgba(244, 162, 126, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.logoRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoTile {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--coral);
+}
+
+.logoTile svg {
+  width: 24px;
+  height: 24px;
+  fill: #FFFFFF;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logoText strong {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.logoText small {
+  font: 600 10.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--coral-soft);
+}
+
+.hero {
+  position: relative;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.heroEyebrow {
+  font: 700 11px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--coral-soft);
+}
+
+.heroTitle {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.ecg {
+  width: 360px;
+  max-width: 100%;
+  height: 60px;
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.module {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(245, 241, 234, 0.08);
+  color: #D8D0C4;
+  font: 600 11px var(--mono);
+}
+
+.brandFooter {
+  position: relative;
+  margin: auto 0 0;
+  font: 500 11px var(--mono);
+  color: #8B8478;
+}
+
+/* ---------- Form side ---------- */
+.formSide {
+  padding: 40px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  font: 700 12.5px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.title {
+  margin: 8px 0 6px;
+  font-size: 36px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.text {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #1B2433;
+}
+
+/* Box with the icon inside the input */
+.inputBox {
+  position: relative;
+  height: 50px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #CFC6B8;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #6B6358;
+}
+
+.inputBox:focus-within {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+  color: var(--coral);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 500 15px var(--sans);
+}
+
+.input::placeholder {
+  color: #7A7164;
+}
+
+select.input {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Location box before a system name is searched */
+.boxDisabled {
+  background: var(--field);
+  border-style: dashed;
+}
+
+select.input:disabled {
+  color: #7A7164;
+  cursor: not-allowed;
+}
+
+.chevron {
+  width: 18px;
+  height: 18px;
+  /* Stays on the right side of the Location box */
+  margin-left: auto;
+  color: #6B6358;
+  pointer-events: none;
+}
+
+/* Search (system name) and show / hide password: icon only, no background */
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: #6B6358;
+  cursor: pointer;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.iconBtn:hover,
+.iconBtn:focus-visible {
+  color: var(--coral);
+  transform: scale(1.08);
+}
+
+/* ---------- Forgot password (right side) ---------- */
+.optionsRow {
+  display: flex;
+  align-items: center;
+    justify-content: flex-start;
+  font-size: 14.5px;
+}
+
+.forgot {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--coral);
+  font: 700 14.5px var(--sans);
+  cursor: pointer;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Login button ---------- */
+.loginBtn {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--coral);
+  color: #FFFFFF;
+  font: 800 16px var(--sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.loginBtn:hover:not(:disabled) {
+  background: var(--coral-dark);
+}
+
+.loginBtn:disabled,
+.iconBtn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.note {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.noteIcon {
+  width: 16px;
+  height: 16px;
+  color: #16A34A;
+}
+
+/* ---------- Message popup (like the old site) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 34, 0.55);
+  backdrop-filter: blur(6px);
+  animation: overlayIn 0.25s ease both;
+}
+
+/* --tone = colour of the message type (set by the popup_ classes below) */
+.popup {
+  --tone: var(--coral-soft);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 460px;
+  padding: 38px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--tone) 22%, transparent), transparent 60%),
+    #111827;
+  color: var(--cream);
+  text-align: center;
+  box-shadow:
+    0 30px 70px rgba(15, 23, 34, 0.5),
+    0 0 0 6px color-mix(in srgb, var(--tone) 8%, transparent);
+  animation: popupIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+/* Coloured bar along the top edge */
+.popup::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--tone), transparent);
+}
+
+/* ! = warning (amber), X = error (red), i = info (coral), tick = success (green) */
+.popup_warning { --tone: #FCD34D; }
+.popup_error { --tone: #F87171; }
+.popup_info { --tone: var(--coral-soft); }
+.popup_success { --tone: #4ADE80; }
+
+/* Error popup also shakes once */
+.popup_error {
+  animation:
+    popupIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) both,
+    shake 0.45s ease 0.45s;
+}
+
+.popupIcon {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--tone);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--tone) 35%, transparent);
+  animation: iconPop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) 0.15s both;
+}
+
+/* Soft ring that keeps spreading out from the icon */
+.popupIcon::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  animation: ripple 1.8s ease-out 0.5s infinite;
+}
+
+.popupSvg {
+  width: 44px;
+  height: 44px;
+}
+
+.popupTitle {
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  animation: rise 0.4s ease 0.2s both;
+}
+
+.popupText {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #D8D0C4;
+  animation: rise 0.4s ease 0.28s both;
+}
+
+.okBtn {
+  min-width: 120px;
+  height: 46px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+  color: #FFFFFF;
+  font: 800 15px var(--sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(194, 65, 12, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+  /* backwards: after it appears, the hover lift still works */
+  animation: rise 0.4s ease 0.36s backwards;
+}
+
+.okBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(194, 65, 12, 0.45);
+}
+
+.okBtn:active {
+  transform: translateY(0);
+}
+
+.okBtn:focus-visible {
+  outline: 2px solid var(--coral-soft);
+  outline-offset: 3px;
+}
+
+/* ---------- Page effects ---------- */
+/* Soft coral light that slowly moves behind the text */
+.glow {
+  position: absolute;
+  top: 28%;
+  left: -160px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 65, 12, 0.3), transparent 65%);
+  filter: blur(20px);
+  pointer-events: none;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+.ring {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.logoRow {
+  animation: slideDown 0.6s ease backwards;
+}
+
+.logoTile {
+  animation: tileGlow 2.8s ease-in-out infinite;
+}
+
+.heroEyebrow {
+  animation: rise 0.6s ease 0.15s backwards;
+}
+
+/* Title lines come up one after another */
+.heroTitle span {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.heroTitle span:nth-child(1) { animation-delay: 0.25s; }
+.heroTitle span:nth-child(2) { animation-delay: 0.37s; }
+.heroTitle span:nth-child(3) { animation-delay: 0.49s; }
+
+/* ECG: the line draws itself, then a bright heartbeat runs along it */
+.ecgBase {
+  opacity: 0.45;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 1.4s ease 0.6s forwards;
+}
+
+.ecgPulse {
+  stroke: #FFFFFF;
+  stroke-width: 2.6;
+  stroke-dasharray: 18 200;
+  stroke-dashoffset: 18;
+  filter: drop-shadow(0 0 4px var(--coral-soft));
+  animation: pulseRun 2.2s linear 1.8s infinite;
+}
+
+/* Module chips pop in, and lift on hover */
+.module {
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+  animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+}
+
+.module:nth-child(1) { animation-delay: 0.7s; }
+.module:nth-child(2) { animation-delay: 0.78s; }
+.module:nth-child(3) { animation-delay: 0.86s; }
+.module:nth-child(4) { animation-delay: 0.94s; }
+.module:nth-child(5) { animation-delay: 1.02s; }
+
+.module:hover {
+  transform: translateY(-3px);
+  background: rgba(194, 65, 12, 0.28);
+  color: #FFFFFF;
+}
+
+.brandFooter {
+  animation: overlayIn 0.8s ease 1s backwards;
+}
+
+/* Form: each part comes up one after another */
+.form > * {
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.form > :nth-child(1) { animation-delay: 0.1s; }
+.form > :nth-child(2) { animation-delay: 0.17s; }
+.form > :nth-child(3) { animation-delay: 0.24s; }
+.form > :nth-child(4) { animation-delay: 0.31s; }
+.form > :nth-child(5) { animation-delay: 0.38s; }
+.form > :nth-child(6) { animation-delay: 0.45s; }
+.form > :nth-child(7) { animation-delay: 0.52s; }
+.form > :nth-child(8) { animation-delay: 0.59s; }
+
+/* Wrong username / password: the whole form shakes once */
+.form.shake {
+  animation: shake 0.45s ease;
+}
+
+/* Input boxes lift a little while typing */
+.inputBox {
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.inputBox:focus-within {
+  transform: translateY(-2px);
+}
+
+/* Login button: lifts on hover, a light shine passes over it, arrow moves */
+.loginBtn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(194, 65, 12, 0.28);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.2s;
+}
+
+.loginBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.5s ease-in-out 2s infinite;
+}
+
+.loginBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(194, 65, 12, 0.38);
+}
+
+.loginBtn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btnArrow {
+  transition: transform 0.2s;
+}
+
+.loginBtn:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+/* Turning circle while logging in */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(120px, -80px); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: 0.7; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tileGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(194, 65, 12, 0); }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulseRun {
+  from { stroke-dashoffset: 18; }
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shine {
+  0% { left: -60%; }
+  30%, 100% { left: 130%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popupIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes iconPop {
+  from { opacity: 0; transform: scale(0.3) rotate(-30deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes ripple {
+  from { opacity: 0.6; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+/* ---------- "Login Successful" message (top right of the dashboard) ---------- */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 300;
+  width: min(360px, calc(100vw - 40px));
+  padding: 14px 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow: hidden;
+  border: 1px solid #BBF7D0;
+  border-left: 5px solid #16A34A;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.18);
+  font-family: var(--sans);
+  animation: toastIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Slides back out to the right */
+.toast.toastLeaving {
+  animation: toastOut 0.35s ease-in forwards;
+}
+
+.toastIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #DCFCE7;
+  color: #16A34A;
+  animation: toastPop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.5) 0.2s both;
+}
+
+/* The tick draws itself */
+.toastTick {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: toastTick 0.4s ease 0.5s forwards;
+}
+
+.toastBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.toastTitle {
+  color: #166534;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.toastText {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.toastClose {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: #6B6358;
+  cursor: pointer;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.toastClose:hover,
+.toastClose:focus-visible {
+  color: var(--coral);
+  transform: scale(1.08);
+}
+
+.toastCloseIcon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Bar that shrinks until the message closes */
+.toastBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #16A34A, #4ADE80);
+  transform-origin: left;
+  animation-name: toastShrink;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(120%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(120%); }
+}
+
+@keyframes toastPop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes toastTick {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes toastShrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* Users who turned off animations in Windows get the popup without movement */
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .popup,
+  .popupIcon,
+  .popupIcon::after,
+  .popupTitle,
+  .popupText,
+  .okBtn,
+  .glow,
+  .ring,
+  .logoRow,
+  .logoTile,
+  .heroEyebrow,
+  .heroTitle span,
+  .ecgPulse,
+  .module,
+  .brandFooter,
+  .form > *,
+  .form.shake,
+  .loginBtn::after,
+  .toast,
+  .toastIcon,
+  .toastBar {
+    animation: none;
+  }
+
+  .toastTick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .ecgBase {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Select2 (Location dropdown) ---------- */
+/* Select2 covers the whole Location box (border to border),
+   so the open list is exactly as wide as the box */
+.inputBox :global(.select2-container) {
+  position: absolute;
+  inset: -1.5px;
+  width: auto !important;
+}
+
+/* Text starts after the location icon and ends before the chevron (same place as before) */
+.inputBox :global(.select2-container--default .select2-selection--single) {
+  height: 100%;
+  padding: 0 43.5px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+}
+
+.inputBox :global(.select2-container--default .select2-selection--single .select2-selection__rendered) {
+  padding: 0;
+  color: var(--text);
+  font: 500 15px var(--sans);
+  line-height: 46px;
+}
+
+.inputBox :global(.select2-container--default .select2-selection--single .select2-selection__placeholder) {
+  color: #7A7164;
+}
+
+/* Our own chevron icon is used, so the Select2 arrow is hidden */
+.inputBox :global(.select2-selection__arrow) {
+  display: none;
+}
+
+.inputBox :global(.select2-container--disabled .select2-selection--single) {
+  background: transparent;
+  cursor: not-allowed;
+}
+
+/* Coral border while the list is open */
+.inputBox:has(:global(.select2-container--open)) {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+  color: var(--coral);
+}
+
+/* The open list (Select2 places it at the end of the page) */
+:global(.select2-container--default .select2-dropdown) {
+  overflow: hidden;
+  border: 1.5px solid var(--coral);
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 14px 30px rgba(17, 24, 39, 0.14);
+  font: 500 14.5px var(--sans);
+}
+
+:global(.select2-container--default .select2-dropdown--below) {
+  margin-top: 6px;
+}
+
+:global(.select2-container--default .select2-dropdown--above) {
+  margin-top: -6px;
+}
+
+:global(.select2-container--default .select2-search--dropdown) {
+  padding: 10px;
+}
+
+:global(.select2-container--default .select2-search--dropdown .select2-search__field) {
+  padding: 9px 12px;
+  border: 1.5px solid #CFC6B8;
+  border-radius: 8px;
+  outline: none;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+}
+
+:global(.select2-container--default .select2-search--dropdown .select2-search__field:focus) {
+  border-color: var(--coral);
+}
+
+:global(.select2-container--default .select2-results__option) {
+  padding: 10px 14px;
+  color: var(--text);
+}
+
+/* Selected location */
+:global(.select2-container--default .select2-results__option--selected) {
+  background: #FDE7DC;
+  color: var(--coral);
+  font-weight: 700;
+}
+
+/* Option under the mouse / arrow keys: coral, no blue */
+:global(.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable) {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+:global(.select2-container--default .select2-results__message) {
+  color: #7A7164;
+}
+
+/* ---------- Smaller screens: brand panel becomes a short top bar ---------- */
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brandPanel {
+    min-height: 0;
+    padding: 24px;
+    gap: 18px;
+  }
+
+  .hero {
+    margin-top: 0;
+    gap: 12px;
+  }
+
+  .heroTitle {
+    font-size: 30px;
+  }
+
+  .ecg,
+  .brandFooter,
+  .ring {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .modules {
+    display: none;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}

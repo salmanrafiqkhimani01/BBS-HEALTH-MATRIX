@@ -1,0 +1,79 @@
+.bar {
+  background: var(--navy-dark);
+  color: var(--cream);
+  padding: 8px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.socials {
+  display: flex;
+  gap: 8px;
+}
+
+.social {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 241, 234, 0.25);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font: 700 11px var(--mono);
+}
+
+.social:hover {
+  color: var(--cream);
+  background: rgba(245, 241, 234, 0.08);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.userLabel {
+  color: var(--stone);
+}
+
+.userName {
+  color: var(--cream);
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: transparent;
+  font: 600 13px var(--sans);
+  cursor: pointer;
+}
+
+.profile {
+  border: 1px solid rgba(245, 241, 234, 0.35);
+  color: var(--cream);
+}
+
+.logout {
+  border: 1px solid var(--coral-soft);
+  color: var(--coral-soft);
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

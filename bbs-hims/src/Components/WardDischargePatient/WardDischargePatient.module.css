@@ -1,0 +1,492 @@
+/* ---------- Popup frame ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 34, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 1320px;
+  height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 0 24px 60px rgba(15, 23, 34, 0.35);
+}
+
+.head {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 3px solid var(--coral);
+}
+
+.headIcon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245, 241, 234, 0.25);
+  border-radius: 11px;
+  background: rgba(245, 241, 234, 0.08);
+}
+
+.headTitle {
+  flex: 1;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  background: rgba(245, 241, 234, 0.1);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  background: var(--coral);
+}
+
+.icon,
+.iconSm,
+.iconLg {
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.iconSm {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.6;
+}
+
+.iconLg {
+  width: 26px;
+  height: 26px;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ---------- Patient strip ---------- */
+.strip {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.stripIcon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.stripText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stripName {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #FFFFFF;
+  font: 600 12px var(--sans);
+  color: var(--muted);
+}
+
+.chip b {
+  color: var(--navy);
+}
+
+.activePill {
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  border: 1px solid #BFE3CE;
+  border-radius: 999px;
+  background: var(--green-bg);
+  color: var(--green-text);
+  font: 700 12px var(--sans);
+}
+
+/* ---------- Body: details (left) + clearance / approval (right) ---------- */
+.body {
+  padding: 18px 22px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--coral);
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.cardHead {
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--line);
+  background: var(--field);
+}
+
+.cardIcon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.cardBody {
+  padding: 16px;
+}
+
+/* ---------- Fields ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.spanAll {
+  grid-column: 1 / -1;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font: 700 12.5px var(--sans);
+  color: var(--navy);
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: var(--text);
+  font: 500 14px var(--sans);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+.readOnly {
+  border-left: 4px solid var(--navy);
+  background: var(--field);
+}
+
+/* ---------- Note box with microphone ---------- */
+.micWrap {
+  position: relative;
+}
+
+.textarea {
+  height: auto;
+  min-height: 100px;
+  padding: 10px 56px 10px 12px;
+  display: block;
+  resize: vertical;
+}
+
+.micBtn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.micBtn:hover {
+  border-color: var(--navy);
+}
+
+.micOn {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+}
+
+.stopSquare {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #DC2626;
+}
+
+/* ---------- Clearance checklist ---------- */
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkTile {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+}
+
+.checkTile:hover {
+  border-color: var(--navy);
+}
+
+.checkOn {
+  border-color: var(--navy);
+  background: var(--field);
+}
+
+.checkBox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  color: #FFFFFF;
+}
+
+.checkOn .checkBox {
+  border-color: var(--coral);
+  background: var(--coral);
+}
+
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkText strong {
+  font-size: 13.5px;
+  color: var(--navy);
+}
+
+.checkText span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 12px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.btn {
+  height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  border-radius: 11px;
+  font: 700 14px var(--sans);
+  cursor: pointer;
+}
+
+.btnGhost {
+  border-color: var(--line-strong);
+  background: #FFFFFF;
+  color: var(--navy);
+}
+
+.btnGhost:hover {
+  border-color: var(--navy);
+}
+
+.btnSoft {
+  border-color: var(--coral-soft);
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+}
+
+.btnSoft:hover {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.btnPrimary {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.btnPrimary:hover {
+  background: var(--coral-dark);
+}
+
+.brand {
+  padding: 9px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  text-align: center;
+  font: 700 12px var(--sans);
+  color: var(--coral-dark);
+}
+
+/* ---------- Smaller screens (popups follow the browser window) ---------- */
+@media (max-width: 1000px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 0;
+  }
+
+  .modal {
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .strip {
+    flex-wrap: wrap;
+  }
+
+  .body {
+    padding: 14px;
+  }
+
+  .grid,
+  .grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer .btn {
+    flex: 1;
+  }
+}

@@ -1,0 +1,23 @@
+# Dependencies (installed again with npm install)
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Secrets: database password, session secret - never push these
+.env
+.env.*
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor / system files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

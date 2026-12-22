@@ -1,0 +1,73 @@
+:root {
+  --navy: #16202E;
+  --navy-dark: #0F1722;
+  --cream: #F5F1EA;
+  --paper: #FFFDF9;
+  --field: #FBF8F3;
+  --line: #E3DCD0;
+  --line-strong: #D6CDBE;
+  --row-line: #EEE7DB;
+  --coral: #C2410C;
+  --coral-dark: #9A3412;
+  --coral-soft: #F2A27E;
+  --coral-tint: #FBE7DD;
+  --text: #16202E;
+  --label: #4B5563;
+  --muted: #6B6458;
+  --placeholder: #A39A8C;
+  --stone: #B8B2A7;
+  --green-bg: #DCEFE6;
+  --green-text: #14532D;
+  --green-dot: #15803D;
+  --sans: 'Bricolage Grotesque', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+a {
+  color: var(--coral);
+}
+
+a:hover {
+  color: var(--coral-dark);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ---------- Hover for every icon / button inside tables (all pages) ---------- */
+td button {
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+td button:hover {
+  background: var(--coral) !important;
+  border-color: var(--coral) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(194, 65, 12, 0.3);
+}
+
+td button:hover svg,
+td button:hover svg path {
+  stroke: #FFFFFF !important;
+}
+
+td button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}

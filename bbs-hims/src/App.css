@@ -1,0 +1,15 @@
+.app{min-height:100vh;display:flex;background:var(--cream)}
+.content{flex:1;min-width:0;min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1;width:100%;padding:24px}
+
+/* gap between sidebar and footer (same 24px gap as the page content) */
+.content > footer{
+  margin-left:24px;
+}
+
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .content{min-height:auto}
+  .main{padding:16px}
+  .content > footer{margin-left:0}
+}

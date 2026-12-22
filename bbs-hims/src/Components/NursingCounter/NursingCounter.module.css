@@ -1,0 +1,872 @@
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- Header box ---------- */
+.header {
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ecg {
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(245, 241, 234, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.counterLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--stone);
+}
+
+.counterValue {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+.cardBar {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid var(--coral);
+  border-radius: 18px 18px 0 0;
+}
+
+.cardIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke: var(--coral-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ---------- Patient card ---------- */
+.patientCard {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--coral);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.avatar:hover {
+  background: var(--coral);
+}
+
+.avatarIcon {
+  width: 30px;
+  height: 30px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.patientMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patientTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.patientName {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.patientAge {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.pills {
+  display: flex;
+  gap: 8px;
+}
+
+.pillMr,
+.pillOpd {
+  min-width: 108px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font: 700 12px var(--mono);
+  cursor: pointer;
+}
+
+.pillMr {
+  border: 1.5px solid var(--line-strong);
+  background: var(--field);
+  color: var(--navy);
+}
+
+.pillOpd {
+  border: 0;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.pillMr:hover,
+.pillOpd:hover {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.patientInfo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 16px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.infoIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: var(--coral);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- Patient Vitals ---------- */
+.vitalsBody {
+  padding: 8px 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.vitalRow {
+  padding: 9px 0;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--row-line);
+}
+
+.vitalLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font: 400 15px var(--sans);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--coral);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.inputMono {
+  font: 500 14px var(--mono);
+}
+
+.noteField {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.noteWrap {
+  position: relative;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 54px 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font: 400 15px var(--sans);
+  resize: vertical;
+}
+
+.micBtn {
+  position: absolute;
+  right: 8px;
+  bottom: 10px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.micBtn:hover {
+  background: var(--coral);
+}
+
+.micOn,
+.micOn:hover {
+  background: var(--coral);
+  box-shadow: 0 0 0 4px var(--coral-tint);
+}
+
+/* ---------- Table ---------- */
+.tableBody {
+  padding: 16px;
+}
+
+.tableWrap {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.th {
+  padding: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.td {
+  padding: 12px;
+  border-bottom: 1px solid var(--row-line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.row:hover .td {
+  background: var(--field);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.empty {
+  padding: 22px 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.printBtn,
+.selectBtn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.printBtn:hover,
+.selectBtn:hover {
+  background: var(--coral);
+}
+
+.iconSvg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Vitals History Chart ---------- */
+.chartBody {
+  min-height: 260px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chartEmpty {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.chartWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chartSvg {
+  width: 100%;
+  height: auto;
+}
+
+.gridLine {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.axisText {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: #FFFFFF;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--label);
+}
+
+.swatch {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- Save / Clear ---------- */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.saveBtn,
+.clearBtn {
+  height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font: 700 15px var(--sans);
+  cursor: pointer;
+}
+
+.saveBtn {
+  border: 0;
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.saveBtn:hover {
+  background: var(--coral-dark);
+}
+
+.clearBtn {
+  border: 1.5px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.clearBtn:hover {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.btnIcon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Microphone message ---------- */
+.toast {
+  position: fixed;
+  top: 90px;
+  right: 24px;
+  z-index: 120;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-left: 4px solid var(--green-dot);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 18px 40px -16px rgba(22, 32, 46, 0.45);
+}
+
+.toastWarn {
+  border-left-color: var(--coral);
+}
+
+.toastIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green-dot);
+}
+
+.toastWarn .toastIcon {
+  background: var(--coral-tint);
+  color: var(--coral);
+}
+
+.toastTitle {
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.toastText {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Popups ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 34, 0.55);
+}
+
+.overlayTop {
+  z-index: 110;
+}
+
+.modal {
+  width: 100%;
+  max-width: 1150px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.modalHead {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 3px solid var(--coral);
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.modalClose {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(245, 241, 234, 0.12);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  background: var(--coral);
+}
+
+/* The popup body is its own container, so its fields follow the popup width */
+.modalBody {
+  container-type: inline-size;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modalFilters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.modalTable {
+  max-height: 380px;
+}
+
+.modalFoot {
+  margin: 0;
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--field);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Required + Are you sure */
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 28px 26px;
+  border-top: 4px solid var(--coral);
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.alertIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--coral-tint);
+  color: var(--coral);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.dialogTitle {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dialogText {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.dialogName {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.dialogNameLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.dialogNameValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.yesBtn,
+.noBtn {
+  height: 42px;
+  min-width: 110px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.yesBtn {
+  border: none;
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.yesBtn:hover {
+  background: var(--coral-dark);
+}
+
+.noBtn {
+  border: 1.5px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.noBtn:hover {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* ---------- Smaller screens ----------
+   These follow the width of the page area / popup (not the browser window),
+   so the layout also adjusts when the sidebar is open. */
+@container (max-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 760px) {
+    .patientCard,
+  .patientTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .patientInfo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modalFilters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 460px) {
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vitalRow {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+}

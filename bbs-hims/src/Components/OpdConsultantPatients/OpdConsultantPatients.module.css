@@ -1,0 +1,387 @@
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- Header box ---------- */
+.header {
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ecg {
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(245, 241, 234, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.counterLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--stone);
+}
+
+.counterValue {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+.cardBar {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid var(--coral);
+  border-radius: 18px 18px 0 0;
+}
+
+.cardIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke: var(--coral-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.cardBody {
+  padding: 20px 22px 22px;
+}
+
+.tableBody {
+  padding: 16px;
+}
+
+/* ---------- Filter row ---------- */
+.filterRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font: 400 15px var(--sans);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--coral);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.inputMono {
+  font: 500 14px var(--mono);
+}
+
+/* ---------- Table ---------- */
+.tableWrap {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.th {
+  padding: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.td {
+  padding: 12px;
+  border-bottom: 1px solid var(--row-line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.row:hover .td {
+  background: var(--field);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.empty {
+  padding: 22px 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.clearBtn,
+.emrBtn {
+  height: 34px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9px;
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+
+.clearBtn {
+  border: 1.5px solid var(--coral);
+  background: transparent;
+  color: var(--coral-dark);
+}
+
+.clearBtn:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.emrBtn {
+  border: 0;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.emrBtn:hover {
+  background: var(--coral);
+}
+
+.btnIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Are you sure popup ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 34, 0.55);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 28px 26px;
+  border-top: 4px solid var(--coral);
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.alertIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--coral-tint);
+  color: var(--coral);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.dialogTitle {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dialogText {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.dialogName {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.dialogNameLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.dialogNameValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.yesBtn,
+.noBtn {
+  height: 42px;
+  min-width: 110px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.yesBtn {
+  border: none;
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.yesBtn:hover {
+  background: var(--coral-dark);
+}
+
+.noBtn {
+  border: 1.5px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.noBtn:hover {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* ---------- Smaller screens ----------
+   These follow the width of the page area (not the browser window),
+   so the layout also adjusts when the sidebar is open. */
+@container (max-width: 760px) {
+  .filterRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

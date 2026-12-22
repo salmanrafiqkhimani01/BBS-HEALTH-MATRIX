@@ -1,0 +1,474 @@
+/* ---------- Page ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: var(--sans);
+  color: var(--text);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Page header (dark bar: title, heartbeat line, counters) ---------- */
+.header {
+  padding: 26px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  border-radius: 22px;
+  background: #111827;
+  color: var(--cream);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.ecg {
+  width: 200px;
+  height: 48px;
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.counter {
+  min-width: 86px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 14px;
+  background: rgba(245, 241, 234, 0.08);
+}
+
+.counterLabel {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.06em;
+  color: #D8D0C4;
+}
+
+.counterValue {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* ---------- Date filter + Excel (own card below the header) ---------- */
+.filterCard {
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  border: 1px solid #E5DED2;
+  border-radius: 18px;
+  background: #FFFDF8;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #1B2433;
+}
+
+.dateInput {
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #CFC6B8;
+  border-radius: 12px;
+  outline: none;
+  background: #FFFFFF;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dateInput:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.excelBtn {
+  height: 46px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--coral);
+  color: #FFFFFF;
+  font: 800 14.5px var(--sans);
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(194, 65, 12, 0.25);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.excelBtn:hover {
+  background: var(--coral-dark);
+  transform: translateY(-2px);
+}
+
+.excelBtn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+  transform: none;
+}
+
+.excelBtn:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+/* ---------- Rows: table card (2 parts) + chart card (1 part) ---------- */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #E5DED2;
+  border-radius: 18px;
+  background: #FFFDF8;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+}
+
+.cardHead {
+  margin: 0;
+  padding: 16px 20px;
+  border-bottom: 3px solid var(--coral);
+  background: #111827;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* ---------- Tables (scroll inside the card) ---------- */
+.tableWrap {
+  position: relative;
+  /* Fixed height (about 5 rows), the rest scrolls inside; min-height: 0 stops the rows from stretching it */
+  flex: 1 1 230px;
+  min-height: 0;
+  max-height: 230px;
+  overflow: auto;
+  background: #FFFFFF;
+}
+
+.table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 14px;
+  background: #1B2433;
+  color: #FFFFFF;
+  font: 700 12.5px var(--mono);
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #EFE8DD;
+  font-size: 14.5px;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover td {
+  background: #FFF7F1;
+}
+
+/* Admission table has 10 columns, so it needs more room before it scrolls sideways */
+.table.wide {
+  min-width: 980px;
+}
+
+.table th.center,
+.table td.center {
+  text-align: center;
+}
+
+.empty {
+  padding: 22px 14px !important;
+  color: #6B6358;
+  text-align: center;
+}
+
+/* ---------- Dark summary bar under each table ---------- */
+.summary {
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 20px;
+  background: #111827;
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Last item on the right side, like the old page */
+.summaryItem:last-child {
+  align-items: flex-end;
+}
+
+.summaryLabel {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--coral-soft);
+}
+
+.summaryValue {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* ---------- Charts ---------- */
+.chartBox {
+  flex: 1;
+  min-height: 280px;
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: #FFFFFF;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+}
+
+.legendItem {
+  padding: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: #374151;
+  font: 600 12px var(--sans);
+  cursor: pointer;
+}
+
+.legendSwatch {
+  width: 28px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Clicked legend item: crossed out and faded (hidden from the chart) */
+.legendOff {
+  color: #9C9488;
+  text-decoration: line-through;
+}
+
+.legendOff .legendSwatch {
+  opacity: 0.35;
+}
+
+.legendItem:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.ring {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.slice {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.slice:hover {
+  opacity: 0.8;
+}
+
+.bars {
+  width: 100%;
+  height: auto;
+}
+
+.bar {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.bar:hover {
+  opacity: 0.8;
+}
+
+.gridLine {
+  stroke: #EFE8DD;
+  stroke-width: 1;
+}
+
+.axisLine {
+  stroke: #CFC6B8;
+  stroke-width: 1.5;
+}
+
+.axisText {
+  fill: #6B6358;
+  font: 500 10.5px var(--sans);
+}
+
+/* ---------- "Generating..." message (Excel) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 34, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.popup {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-radius: 18px;
+  background: #FFFDF8;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.3);
+  text-align: center;
+}
+
+.popupTitle {
+  margin: 0;
+  color: #111827;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.popupText {
+  margin: 0;
+  color: #374151;
+  font-size: 14.5px;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  margin-top: 6px;
+  border: 3px solid #FDE7DC;
+  border-top-color: var(--coral);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ecg {
+    display: none;
+  }
+
+  .counters,
+  .filterCard {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 20px 16px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .field,
+  .dateInput,
+  .excelBtn {
+    width: 100%;
+  }
+
+  .excelBtn {
+    justify-content: center;
+  }
+}

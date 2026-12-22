@@ -1,0 +1,466 @@
+.sidebar {
+  width: 288px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--navy);
+  color: var(--cream);
+  border-right: 1px solid rgba(245, 241, 234, 0.12);
+  transition: width 0.25s ease;
+}
+
+.collapsed {
+  width: 0;
+  border-right: 0;
+}
+
+/* ---------- Open / close arrow (tab in the middle of the edge) ---------- */
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 22px;
+  height: 64px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245, 241, 234, 0.12);
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  background: var(--navy);
+  color: var(--coral-soft);
+  cursor: pointer;
+  box-shadow: 4px 0 12px rgba(15, 23, 34, 0.18);
+  transition: background 0.15s, color 0.15s;
+}
+
+.toggle:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.toggleIcon {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(180deg);
+  transition: transform 0.25s ease;
+}
+
+.collapsed .toggleIcon {
+  transform: rotate(0deg);
+}
+
+/* ---------- Inner panel (hides when closed) ---------- */
+.panel {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel > * {
+  min-width: 288px;
+}
+
+/* ---------- Big logo ---------- */
+.brand {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid rgba(245, 241, 234, 0.1);
+}
+
+.logoBox {
+  border: 1px solid #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #C4E2E4 0%, #DCF1F3 55%, #E7F8F8 100%);
+  padding: 6px 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  height: 72px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- Menu ---------- */
+.nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  background: rgba(245, 241, 234, 0.18);
+  border-radius: 999px;
+}
+
+.nav::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+
+.navTitle {
+  padding: 4px 10px 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #8F897E;
+}
+
+/* "Loading your menus..." / no pages / could not load */
+.navState {
+  margin: 0;
+  padding: 8px 10px;
+  color: #B8B1A5;
+  font: 500 13px var(--sans);
+  line-height: 1.5;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cream);
+  font: 600 14px var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: rgba(245, 241, 234, 0.08);
+  color: var(--cream);
+}
+
+.itemOpen,
+.itemOpen:hover {
+  background: rgba(242, 162, 126, 0.14);
+  color: #FFFFFF;
+  box-shadow: inset 3px 0 0 var(--coral);
+}
+
+.itemActive,
+.itemActive:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  stroke: var(--coral-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.itemActive .icon {
+  stroke: #FFFFFF;
+}
+
+.label {
+  flex: 1;
+}
+
+.chev {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Submenu (Doctors, Services ...) ---------- */
+.subList {
+  margin: 4px 0 6px 20px;
+  padding-left: 10px;
+  border-left: 1.5px solid rgba(242, 162, 126, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.subItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #D9D3C8;
+  font: 600 13px var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.subItem:hover {
+  background: rgba(245, 241, 234, 0.08);
+  color: #FFFFFF;
+}
+
+.subItemOpen {
+  background: rgba(245, 241, 234, 0.08);
+  color: #FFFFFF;
+}
+
+.subItemActive,
+.subItemActive:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.subChev {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Page links (E.R Doctor Management ...) ---------- */
+.linkList {
+  margin: 2px 0 4px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #D9D3C8;
+  font: 500 12.5px var(--sans);
+  text-decoration: none;
+}
+
+.link:hover {
+  background: rgba(245, 241, 234, 0.08);
+  color: #FFFFFF;
+}
+
+.linkActive,
+.linkActive:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid #8F897E;
+}
+
+.linkActive .dot {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* ---------- User ---------- */
+.user {
+  padding: 14px 16px 12px;
+  border-top: 1px solid rgba(245, 241, 234, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.userText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.userLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #8F897E;
+}
+
+.userName {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.userActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  background: transparent;
+  font: 600 13px var(--sans);
+  cursor: pointer;
+}
+
+.profile {
+  border: 1px solid rgba(245, 241, 234, 0.3);
+  color: var(--cream);
+}
+
+.profile:hover {
+  background: rgba(245, 241, 234, 0.08);
+}
+
+.logout {
+  border: 1px solid var(--coral-soft);
+  color: var(--coral-soft);
+}
+
+.logout:hover {
+  background: rgba(242, 162, 126, 0.12);
+}
+
+.btnIcon {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Small logo (end of sidebar, under Profile / Logout) ---------- */
+.footLogo {
+  padding-top: 12px;
+  border-top: 1px solid rgba(245, 241, 234, 0.1);
+  display: flex;
+  justify-content: center;
+}
+
+.logoBoxSmall {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #C4E2E4 0%, #E7F8F8 100%);
+  padding: 2px 8px;
+  display: flex;
+}
+
+.logoSmall {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+/* ---------- Phone / small screens ---------- */
+@media (max-width: 900px) {
+  .sidebar,
+  .collapsed {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: 0;
+  }
+
+  .toggle {
+    top: 14px;
+    right: 14px;
+    transform: none;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(245, 241, 234, 0.2);
+    border-radius: 10px;
+  }
+
+  .toggleIcon {
+    transform: rotate(-90deg);
+  }
+
+  .collapsed .toggleIcon {
+    transform: rotate(90deg);
+  }
+
+  .panel > * {
+    min-width: 0;
+  }
+
+  .collapsed .nav,
+  .collapsed .user {
+    display: none;
+  }
+
+  .nav {
+    max-height: 50vh;
+  }
+}

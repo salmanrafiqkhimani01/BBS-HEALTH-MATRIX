@@ -1,0 +1,38 @@
+.bar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logoBox {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #C4E2E4 0%, #DCF1F3 55%, #E7F8F8 100%);
+  padding: 4px 10px;
+  display: flex;
+}
+
+.logo {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+
+.logoBoxSmall {
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #C4E2E4 0%, #E7F8F8 100%);
+  padding: 2px 6px;
+  display: flex;
+}
+
+.logoSmall {
+  height: 26px;
+  width: auto;
+  display: block;
+}

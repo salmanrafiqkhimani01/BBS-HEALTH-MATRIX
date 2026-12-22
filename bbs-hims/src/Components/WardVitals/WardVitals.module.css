@@ -1,0 +1,500 @@
+/* ---------- Popup frame ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 34, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 1320px;
+  height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 0 24px 60px rgba(15, 23, 34, 0.35);
+}
+
+.head {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 3px solid var(--coral);
+}
+
+.headIcon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245, 241, 234, 0.25);
+  border-radius: 11px;
+  background: rgba(245, 241, 234, 0.08);
+}
+
+.headTitle {
+  flex: 1;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  background: rgba(245, 241, 234, 0.1);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  background: var(--coral);
+}
+
+.icon,
+.iconSm {
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.iconSm {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ---------- Patient strip ---------- */
+.strip {
+  padding: 16px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.stripIcon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.stripName {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #FFFFFF;
+  font: 600 12px var(--sans);
+  color: var(--muted);
+}
+
+.chip b {
+  color: var(--navy);
+}
+
+/* ---------- Body: record (left) + history (right) ---------- */
+.body {
+  padding: 18px 22px 22px;
+  display: grid;
+  grid-template-columns: minmax(270px, 0.75fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--coral);
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.cardHead {
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--line);
+  background: var(--field);
+}
+
+.cardIcon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.cardBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Vitals form (label left, box right) ---------- */
+.rowList {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.rowItem {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--row-line);
+}
+
+.rowItem:last-child {
+  border-bottom: 0;
+}
+
+.rowLabel {
+  align-self: stretch;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  background: var(--field);
+  border-right: 1px solid var(--row-line);
+  font: 700 11.5px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+
+.rowItem .input {
+  margin: 7px 10px;
+  width: calc(100% - 20px);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font: 700 12.5px var(--sans);
+  color: var(--navy);
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: var(--text);
+  font: 500 14px var(--sans);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+/* ---------- Note box with microphone ---------- */
+.micWrap {
+  position: relative;
+}
+
+.textarea {
+  height: auto;
+  min-height: 96px;
+  padding: 10px 56px 10px 12px;
+  resize: vertical;
+}
+
+.micBtn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.micBtn:hover {
+  border-color: var(--navy);
+}
+
+.micOn {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+}
+
+.stopSquare {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #DC2626;
+}
+
+.saveBtn {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--coral);
+  color: #FFFFFF;
+  font: 700 14px var(--sans);
+  cursor: pointer;
+}
+
+.saveBtn:hover {
+  background: var(--coral-dark);
+}
+
+/* ---------- Previous entries table ---------- */
+.tableWrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.th {
+  padding: 11px 12px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+  font: 600 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--row-line);
+  white-space: nowrap;
+}
+
+.table tbody tr:hover .td {
+  background: var(--field);
+}
+
+.strong {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.date {
+  font: 500 12px var(--mono);
+}
+
+.emptyCell {
+  padding: 26px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.alertMark {
+  color: #DC2626;
+}
+
+.okMark {
+  color: var(--green-dot);
+}
+
+.painBadge {
+  min-width: 26px;
+  padding: 2px 8px;
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--green-dot);
+  color: #FFFFFF;
+  text-align: center;
+  font: 700 11.5px var(--mono);
+}
+
+.painHigh {
+  background: #DC2626;
+}
+
+/* ---------- Chart ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.legendBtn {
+  height: 30px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--navy);
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+
+.legendOff {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.swatch {
+  width: 14px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gridLine {
+  stroke: var(--row-line);
+  stroke-width: 1;
+}
+
+.axisText {
+  fill: var(--muted);
+  font: 500 10px var(--mono);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.brand {
+  padding: 9px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  text-align: center;
+  font: 700 12px var(--sans);
+  color: var(--coral-dark);
+}
+
+/* ---------- Smaller screens (popups follow the browser window) ---------- */
+@media (max-width: 1000px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 0;
+  }
+
+  .modal {
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .body {
+    padding: 14px;
+  }
+
+  .rowItem {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,670 @@
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Icons ---------- */
+.icon,
+.iconSm,
+.dialogSvg {
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+}
+
+.iconSm {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Header box (same as the other pages) ---------- */
+.header {
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ecg {
+  /* Shrinks to fit next to the title instead of pushing the counters down */
+  flex: 1 1 0;
+  max-width: 200px;
+  min-width: 60px;
+  height: 48px;
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(245, 241, 234, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.counterLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--stone);
+}
+
+.counterValue {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--coral);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+.cardHead {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 18px 18px 0 0;
+  background: var(--field);
+}
+
+.cardIcon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.cardTitle {
+  margin: 0;
+  font: 800 15px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.cardBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Fields ---------- */
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font: 700 12.5px var(--sans);
+  color: var(--navy);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+/* Patient fields: 4 in a row */
+.patientGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.readOnly {
+  background: var(--field);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* I.P.D No box with the search button inside */
+.ipdBox {
+  position: relative;
+}
+
+.ipdBox .input {
+  padding-right: 48px;
+}
+
+.searchBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: var(--navy);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.searchBtn:hover {
+  background: var(--coral);
+}
+
+/* IPD category: one bar of buttons */
+.segment {
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.segBtn {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--navy);
+  font: 700 12px var(--mono);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.segBtn:hover {
+  background: var(--coral-tint);
+}
+
+.segOn,
+.segOn:hover {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+/* ---------- Table ---------- */
+.tableWrap {
+  overflow: auto;
+  max-height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--row-line);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.tr:hover .td {
+  background: var(--field);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.strong {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* "Patient Services" bar with the count badge */
+.servicesHead {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px 12px 0 0;
+  background: var(--navy);
+  color: var(--cream);
+  font: 700 14px var(--sans);
+}
+
+.countBadge {
+  margin-left: auto;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #FFFFFF;
+  font: 700 12px var(--mono);
+}
+
+.servicesHead + .tableWrap {
+  border-radius: 0 0 12px 12px;
+}
+
+.right {
+  text-align: right;
+}
+
+.amount {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Dr. Share / Discount boxes in the table */
+.input.cellInput {
+  width: 130px;
+  height: 36px;
+  margin-left: auto;
+  display: block;
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.grandRow td {
+  padding: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  font: 800 14px var(--sans);
+}
+
+.grandRow .amount {
+  color: var(--cream);
+  font-size: 15px;
+}
+
+/* ---------- Searchable doctor dropdown ---------- */
+.combo {
+  position: relative;
+  width: 220px;
+}
+
+.comboBtn {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.comboOpen {
+  border-color: var(--coral);
+}
+
+.comboShade {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+/* top / left / width are set from the button when it opens */
+.comboMenu {
+  position: fixed;
+  z-index: 31;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1.5px solid var(--navy);
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 18px 36px -16px rgba(15, 23, 34, 0.4);
+}
+
+.comboMenu .input {
+  height: 36px;
+  margin-bottom: 4px;
+}
+
+.comboItem {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: 500 13.5px var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.comboItem:hover,
+.comboItemOn {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.comboHint {
+  padding: 8px 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.selectBtn {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--cream);
+  font: 700 13px var(--sans);
+  cursor: pointer;
+}
+
+.selectBtn:hover {
+  background: var(--coral);
+}
+
+/* Update / Clear buttons */
+.footBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  height: 44px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  font: 700 14px var(--sans);
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btnGhost {
+  border-color: var(--line-strong);
+  background: #FFFFFF;
+  color: var(--navy);
+}
+
+.btnGhost:hover {
+  border-color: var(--navy);
+}
+
+.btnPrimary {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--coral);
+}
+
+.emptyCell {
+  padding: 26px 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Select I.P.D No popup ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 34, 0.55);
+}
+
+.overlayTop {
+  z-index: 140;
+}
+
+.modal {
+  width: 100%;
+  max-width: 1320px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.modalBar {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--coral);
+  background: var(--navy);
+}
+
+.modalTitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cream);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.modalIcon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(245, 241, 234, 0.12);
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(245, 241, 234, 0.12);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  background: var(--coral);
+}
+
+.modalBody {
+  flex: 1;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+}
+
+.modalFoot {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font: 700 12.5px var(--sans);
+  color: var(--coral-dark);
+}
+
+/* ---------- Updated message ---------- */
+.dialog {
+  width: 100%;
+  max-width: 500px;
+  padding: 32px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 4px solid var(--coral);
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.dialogIcon {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--navy);
+}
+
+.dialogOk {
+  border-color: #A7D9BC;
+  color: var(--green-dot);
+}
+
+.dialogSvg {
+  width: 42px;
+  height: 42px;
+  stroke-width: 2.4;
+}
+
+.dialogText {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Smaller screens ----------
+   The page follows the width of the page area (sidebar open or closed). */
+@container (max-width: 1000px) {
+  .ecg {
+    display: none;
+  }
+
+  .segment,
+  .filterGrid,
+  .patientGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 640px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .patientGrid,
+  .segment,
+  .filterGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

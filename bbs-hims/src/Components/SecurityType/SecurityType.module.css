@@ -1,0 +1,589 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  font-family: var(--sans);
+  color: var(--text);
+}
+
+/* ---------- Header (same as Rights Record) ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 26px;
+  background: var(--navy);
+  border-radius: 16px;
+  color: var(--paper);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--paper);
+}
+
+.ecg {
+  width: 180px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.ecg path {
+  stroke: var(--coral-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 68px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--navy-dark);
+}
+
+.counterLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--stone);
+}
+
+.counterValue {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--paper);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.cardBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--navy);
+  border-bottom: 3px solid var(--coral);
+}
+
+.cardIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.cardIcon path {
+  stroke: var(--coral-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.editTag {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cardBody {
+  padding: 20px;
+}
+
+/* ---------- Form ---------- */
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.formRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+.input:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px var(--coral-tint);
+  background: var(--paper);
+}
+
+.inputError {
+  border-color: var(--coral);
+}
+
+.error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--coral-dark);
+}
+
+.saveBtn,
+.clearBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.saveBtn {
+  border: none;
+  background: var(--coral);
+  color: var(--paper);
+}
+
+.saveBtn:hover {
+  background: var(--coral-dark);
+}
+
+.clearBtn {
+  border: 1.5px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.clearBtn:hover {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.btnIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.btnIcon path {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Table (same as Rights Record) ---------- */
+.tableWrap {
+  max-height: 460px;
+  overflow: auto;
+  padding: 16px 20px 20px;
+}
+
+.tableWrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tableWrap::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.tableWrap::-webkit-scrollbar-button {
+  display: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 12px;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+
+.th:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.th:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--row-line);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover .td {
+  background: var(--field);
+}
+
+.rowEditing .td,
+.table tbody tr.rowEditing:hover .td {
+  background: var(--coral-tint);
+}
+
+.codeCell {
+  width: 90px;
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nameCell {
+  font-weight: 600;
+}
+
+.empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Status button */
+.statusBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.statusBtn:hover {
+  filter: brightness(0.95);
+}
+
+.statusOn {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.statusOff {
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+}
+
+.statusIcon {
+  width: 13px;
+  height: 13px;
+}
+
+.statusIcon path {
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Edit button */
+.editBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.editBtn:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.editIcon {
+  width: 15px;
+  height: 15px;
+}
+
+.editIcon path {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Success dialog ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 34, 0.55);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 28px 26px;
+  border-top: 4px solid var(--coral);
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--green-bg);
+}
+
+.successIcon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.successIcon path {
+  stroke: var(--green-dot);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dialogTitle {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dialogText {
+  margin: 0 0 22px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.okBtn {
+  height: 42px;
+  min-width: 120px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 10px;
+  background: var(--coral);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.okBtn:hover {
+  background: var(--coral-dark);
+}
+
+/* ---------- Confirm popup (Save + Status) ---------- */
+.alertIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--coral-tint);
+  color: var(--coral);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.dialogName {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: -6px 0 22px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.dialogNameLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.dialogNameValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.yesBtn,
+.noBtn {
+  height: 42px;
+  min-width: 110px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.yesBtn {
+  border: none;
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.yesBtn:hover {
+  background: var(--coral-dark);
+}
+
+.noBtn {
+  border: 1.5px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.noBtn:hover {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 18px 20px;
+  }
+
+  .ecg {
+    display: none;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .formRow {
+    flex-wrap: wrap;
+  }
+
+  .input {
+    flex: 1 1 100%;
+  }
+
+  .saveBtn,
+  .clearBtn {
+    flex: 1;
+  }
+
+  .cardBody,
+  .tableWrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

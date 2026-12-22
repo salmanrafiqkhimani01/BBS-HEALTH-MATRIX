@@ -1,0 +1,392 @@
+/* ---------- Session Expired popup (same look as the 404 page: navy, coral, glow, motion) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(194, 65, 12, 0.16), transparent 55%),
+    rgba(12, 18, 28, 0.72);
+  backdrop-filter: blur(6px) saturate(120%);
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.leaving {
+  animation: fadeOut 0.32s ease-in forwards;
+}
+
+/* Soft moving lights */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.orbOne {
+  width: 340px;
+  height: 340px;
+  top: 12%;
+  left: 18%;
+  background: rgba(194, 65, 12, 0.45);
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+.orbTwo {
+  width: 300px;
+  height: 300px;
+  bottom: 10%;
+  right: 16%;
+  background: rgba(246, 173, 133, 0.28);
+  animation: drift 11s ease-in-out infinite alternate-reverse;
+}
+
+/* ---------- Card with a turning glow border ---------- */
+.dialog {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 2px;
+  border-radius: 24px;
+  background: conic-gradient(from var(--angle), var(--coral), rgba(246, 173, 133, 0.15), var(--coral-soft), rgba(194, 65, 12, 0.1), var(--coral));
+  box-shadow:
+    0 30px 80px -24px rgba(5, 10, 18, 0.85),
+    0 0 50px -12px rgba(194, 65, 12, 0.55);
+  animation: popIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, spin 6s linear infinite;
+}
+
+.leaving .dialog {
+  animation: popOut 0.32s ease-in forwards;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 30px 24px;
+  border-radius: 22px;
+  text-align: center;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(194, 65, 12, 0.22), transparent 60%),
+    linear-gradient(160deg, #1c2a3c 0%, var(--navy) 55%, #101924 100%);
+}
+
+/* Light that sweeps once across the card */
+.shine {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-18deg);
+  animation: sweep 2.6s ease-in-out 0.6s 1 both;
+  pointer-events: none;
+}
+
+/* ---------- Clock with waves ---------- */
+.iconWrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 18px;
+}
+
+.wave {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--coral);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 2.4s ease-out infinite;
+}
+
+.waveTwo {
+  animation-delay: 1.2s;
+}
+
+.icon {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(246, 173, 133, 0.35), rgba(194, 65, 12, 0.25) 60%, rgba(194, 65, 12, 0.12));
+  box-shadow: inset 0 0 0 1.5px rgba(246, 173, 133, 0.45), 0 0 26px rgba(194, 65, 12, 0.45);
+  animation: beat 2.4s ease-in-out 1.6s infinite;
+}
+
+.icon svg {
+  width: 42px;
+  height: 42px;
+  overflow: visible;
+  stroke: var(--coral-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.face {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: draw 0.9s ease-out 0.25s forwards;
+}
+
+.hourHand,
+.minuteHand {
+  transform-origin: 12px 12px;
+  stroke: #FFFFFF;
+}
+
+.minuteHand {
+  animation: tick 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.4s both;
+}
+
+.hourHand {
+  animation: tickSlow 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.4s both;
+}
+
+/* ---------- Text ---------- */
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border: 1px solid rgba(246, 173, 133, 0.35);
+  border-radius: 999px;
+  font: 600 10.5px var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--coral-soft);
+  background: rgba(194, 65, 12, 0.12);
+  animation: rise 0.5s ease-out 0.35s both;
+}
+
+.title {
+  margin: 0 0 6px;
+  font: 800 26px var(--sans);
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  animation: rise 0.5s ease-out 0.45s both;
+}
+
+/* Heartbeat that goes flat */
+.ecg {
+  display: block;
+  width: 70%;
+  height: 34px;
+  margin: 0 auto 10px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ecgBase {
+  stroke: rgba(246, 173, 133, 0.18);
+  stroke-width: 2;
+}
+
+.ecgLine {
+  stroke: var(--coral-soft);
+  stroke-width: 2.4;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 4px rgba(246, 173, 133, 0.8));
+  animation: draw 1.6s ease-in-out 0.5s forwards;
+}
+
+.text {
+  margin: 0 0 22px;
+  font: 400 15px/1.55 var(--sans);
+  color: rgba(245, 241, 234, 0.78);
+  animation: rise 0.5s ease-out 0.55s both;
+}
+
+/* ---------- Button ---------- */
+.okBtn {
+  position: relative;
+  overflow: hidden;
+  height: 48px;
+  min-width: 210px;
+  padding: 0 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #E4571B, var(--coral) 55%, var(--coral-dark));
+  color: #FFFFFF;
+  font: 700 15px var(--sans);
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(194, 65, 12, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s, box-shadow 0.18s;
+  animation: rise 0.5s ease-out 0.65s both;
+}
+
+/* Light sweep across the button */
+.okBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: sweep 3s ease-in-out 1.4s infinite;
+}
+
+.okBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -10px rgba(194, 65, 12, 1), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.okBtn:active {
+  transform: translateY(0);
+}
+
+.okBtn:focus-visible {
+  outline: 3px solid rgba(246, 173, 133, 0.6);
+  outline-offset: 3px;
+}
+
+.okBtn:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.okLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.okArrow {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s;
+}
+
+.okBtn:hover .okArrow {
+  transform: translateX(4px);
+}
+
+.note {
+  margin: 16px 0 0;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.02em;
+  color: rgba(245, 241, 234, 0.45);
+  animation: rise 0.5s ease-out 0.75s both;
+}
+
+/* ---------- Motion ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes popOut {
+  to { opacity: 0; transform: translateY(12px) scale(0.94); }
+}
+
+@keyframes spin {
+  to { --angle: 360deg; }
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, -30px) scale(1.15); }
+}
+
+@keyframes sweep {
+  0% { left: -70%; }
+  60%, 100% { left: 130%; }
+}
+
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.08); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.05); }
+  48% { transform: scale(1); }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tick {
+  from { transform: rotate(-360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes tickSlow {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog,
+  .orb,
+  .shine,
+  .wave,
+  .icon,
+  .face,
+  .hourHand,
+  .minuteHand,
+  .eyebrow,
+  .title,
+  .ecgLine,
+  .text,
+  .okBtn,
+  .okBtn::after,
+  .note {
+    animation: none;
+  }
+
+  .face,
+  .ecgLine {
+    stroke-dashoffset: 0;
+  }
+
+  .wave,
+  .shine {
+    display: none;
+  }
+}

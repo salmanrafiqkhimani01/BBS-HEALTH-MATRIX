@@ -1,0 +1,744 @@
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Header box (same as the other pages) ---------- */
+.header {
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--coral-soft);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ecg {
+  stroke: var(--coral-soft);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(245, 241, 234, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.counterLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--stone);
+}
+
+.counterValue {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.btnIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.smallIcon {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--coral);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px -18px rgba(22, 32, 46, 0.25);
+}
+
+/* ---------- Patient strip ---------- */
+.patientCard {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.searchPatient {
+  flex-shrink: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font: 700 13px var(--sans);
+  cursor: pointer;
+}
+
+.searchCircle {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--coral-soft);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  transition: transform 0.15s;
+}
+
+.searchPatient:hover .searchCircle {
+  transform: scale(1.05);
+  border-color: var(--coral);
+}
+
+.searchSvg {
+  width: 30px;
+  height: 30px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.patientInfo {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+.patientTop {
+  padding-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.patientName {
+  flex: 1;
+  min-width: 180px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--coral-dark);
+}
+
+.relative {
+  margin-left: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.idPill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: 700 11.5px var(--mono);
+}
+
+.mrPill {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.opdPill {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.activePill {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.patientMeta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  font: 600 13px var(--mono);
+  color: var(--text);
+}
+
+.patientMeta span {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metaIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: var(--coral);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Links with other Psychiatrist pages */
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linkPill {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--navy);
+  font: 600 11.5px var(--sans);
+}
+
+.linkOk {
+  border-color: transparent;
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.linkMissing {
+  border-color: transparent;
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+}
+
+/* Scan EMR box */
+.scanBox {
+  flex-shrink: 0;
+  width: 112px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+.qrSvg {
+  width: 64px;
+  height: 64px;
+  stroke: var(--navy);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scanLabel {
+  font: 700 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------- Questions table ---------- */
+.qHead,
+.qRow {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.qHead {
+  min-height: 48px;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 3px solid var(--coral);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.qHead span {
+  padding: 0 16px;
+}
+
+.answerHead {
+  border-left: 1px solid rgba(245, 241, 234, 0.18);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.qRow {
+  min-height: 58px;
+  border-bottom: 1px solid var(--row-line);
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+
+.qRow:last-child {
+  border-bottom: 0;
+}
+
+.qRow:nth-child(odd) {
+  background: var(--field);
+}
+
+.qRow:focus-within {
+  border-left-color: var(--coral);
+  background: var(--coral-tint);
+}
+
+.qNo {
+  padding: 0 12px;
+  font: 800 14px var(--mono);
+  color: var(--navy);
+}
+
+.qText {
+  padding: 10px 16px;
+  font: 600 14.5px var(--sans);
+  color: var(--text);
+}
+
+.qRow:focus-within .qText {
+  color: var(--coral-dark);
+}
+
+.qAnswer {
+  padding: 7px 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.label {
+  font: 700 12.5px var(--sans);
+  color: var(--navy);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--text);
+  font: 500 14.5px var(--sans);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+.input:disabled {
+  background: var(--field);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.input::placeholder {
+  color: var(--placeholder);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* ---------- Buttons ---------- */
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.saveBtn,
+.clearBtn {
+  height: 46px;
+  min-width: 150px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font: 700 14.5px var(--sans);
+  cursor: pointer;
+}
+
+.saveBtn {
+  border: 0;
+  background: var(--coral);
+  color: #FFFFFF;
+}
+
+.saveBtn:hover {
+  background: var(--coral-dark);
+}
+
+.clearBtn {
+  border: 1.5px dashed var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.clearBtn:hover {
+  border-style: solid;
+  background: var(--navy);
+  color: var(--cream);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  border-left: 4px solid var(--coral);
+  font: 600 14px var(--sans);
+  box-shadow: 0 14px 30px -12px rgba(15, 23, 34, 0.45);
+}
+
+/* ---------- Search popup ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 34, 0.55);
+}
+
+.overlayTop {
+  z-index: 110;
+}
+
+.modal {
+  width: 100%;
+  max-width: 1100px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.modalBar {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navy);
+  border-bottom: 3px solid var(--coral);
+}
+
+.modalTitle {
+  margin: 0;
+  color: var(--cream);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(245, 241, 234, 0.12);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  background: var(--coral);
+}
+
+.modalBody {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+}
+
+.searchGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tableWrap {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.th {
+  padding: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--row-line);
+  white-space: nowrap;
+}
+
+.tr:hover .td {
+  background: var(--field);
+}
+
+.strong {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.empty {
+  padding: 20px 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.selectBtn {
+  height: 30px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--coral);
+  color: #FFFFFF;
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+
+.selectBtn:hover {
+  background: var(--coral-dark);
+}
+
+.modalFoot {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font: 700 12.5px var(--sans);
+  color: var(--coral-dark);
+}
+
+/* ---------- Dialog ---------- */
+.dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 28px 26px;
+  border-top: 4px solid var(--coral);
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 34, 0.3);
+}
+
+.dialogIcon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.dialogOk {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.dialogWarn {
+  background: var(--coral-tint);
+  color: var(--coral);
+}
+
+.dialogCheck {
+  width: 38px;
+  height: 38px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dialogTitle {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.dialogText {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.okBtn {
+  height: 42px;
+  min-width: 80px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--coral);
+  color: #FFFFFF;
+  font: 700 15px var(--sans);
+  cursor: pointer;
+}
+
+.okBtn:hover {
+  background: var(--coral-dark);
+}
+
+/* ---------- Smaller screens ----------
+   These follow the width of the page area (not the browser window),
+   so the layout also adjusts when the sidebar is open. */
+@container (max-width: 900px) {
+  .patientMeta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ecg {
+    display: none;
+  }
+
+  .scanBox {
+    display: none;
+  }
+}
+
+@container (max-width: 640px) {
+  .patientCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Question on top, answer under it */
+  .qHead {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .answerHead {
+    display: none;
+  }
+
+  .qRow {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding-bottom: 8px;
+  }
+
+  .qAnswer {
+    grid-column: 2;
+    padding: 0 14px 0 16px;
+  }
+}
+
+@container (max-width: 420px) {
+  .patientMeta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}
