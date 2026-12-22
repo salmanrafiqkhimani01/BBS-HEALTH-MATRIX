@@ -247,6 +247,9 @@ const App = () => {
           if (expired) return
           return navigate('/login', { replace: true })
         }
+        /* No API answer (backend not reachable, e.g. the live site without a server): nobody is logged in, open Login */
+        const isJson = (res.headers.get('content-type') || '').includes('application/json')
+        if (!isJson) return navigate('/login', { replace: true })
         const data = await res.json()
         if (!alive) return
         if (!res.ok || !data.ok) return setAccess('failed')
@@ -257,7 +260,8 @@ const App = () => {
           user: data.user,
         })
       })
-      .catch(() => alive && setAccess('failed'))
+      /* Network error (API server off): the session cannot be checked, so open Login */
+      .catch(() => alive && navigate('/login', { replace: true }))
     return () => {
       alive = false
     }
